@@ -19,7 +19,7 @@ data class OpenReturnRow(
 
 @Dao
 interface CategoryDao {
-    @Insert(onConflict = OnConflictStrategy.ABIGNORE)
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insert(category: CategoryEntity): Long
 
     @Query("SELECT * FROM categories ORDER BY name")
